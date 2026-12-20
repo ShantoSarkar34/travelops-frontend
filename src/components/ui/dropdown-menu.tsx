@@ -23,6 +23,8 @@ type DropdownMenuProps = {
     triggerLabel?: string;
     triggerClassName?: string;
     align?: "start" | "end";
+    side?: "bottom" | "top";
+    rootClassName?: string;
     panelClassName?: string;
     children: ReactNode;
 };
@@ -32,6 +34,8 @@ export function DropdownMenu({
     triggerLabel,
     triggerClassName,
     align = "end",
+    side = "bottom",
+    rootClassName,
     panelClassName,
     children,
 }: DropdownMenuProps) {
@@ -87,7 +91,7 @@ export function DropdownMenu({
     }
 
     return (
-        <div ref={rootRef} className="relative inline-block">
+        <div ref={rootRef} className={cn("relative inline-block", rootClassName)}>
             <button
                 ref={triggerRef}
                 type="button"
@@ -107,7 +111,8 @@ export function DropdownMenu({
                     role="menu"
                     onKeyDown={onPanelKeyDown}
                     className={cn(
-                        "absolute z-40 mt-2 min-w-52 max-w-[calc(100vw-2rem)] animate-pop rounded-xl border border-slate-200 bg-white p-1 shadow-lg",
+                        "absolute z-40 min-w-52 max-w-[calc(100vw-2rem)] animate-pop rounded-xl border border-slate-200 bg-white p-1 shadow-lg",
+                        side === "top" ? "bottom-full mb-2" : "mt-2",
                         align === "end" ? "right-0" : "left-0",
                         panelClassName,
                     )}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Alata, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
 
 const instrument = Instrument_Sans({
   subsets: ["latin"],
@@ -43,7 +44,10 @@ export default function RootLayout({
       lang="en"
       className={`${instrument.variable} ${alata.variable} ${redHatMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }
