@@ -1,50 +1,57 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono:
-    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-alata), var(--font-instrument), ui-sans-serif, sans-serif;
 }
 
 @theme {
-  /* Shell (deep navy) */
-  --color-shell-950: #080e24;
-  --color-shell-900: #0b1230;
-  --color-shell-800: #121c45;
-  --color-shell-700: #1b2858;
+  /* From Figma */
+  --color-shell: #0b162c;
+  --color-shell-line: #16233e;
+  --color-brand: #0037b0;
+  --color-brand-soft: #1d4ed8;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
 
-  /* Brand */
-  --color-brand-50: #eff4ff;
-  --color-brand-100: #dbe6fe;
-  --color-brand-500: #3b6ef0;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
+  /* Estimates, to be checked against Figma per page */
+  --color-brand-strong: #002a8a;
+  --color-brand-tint: #eaf0ff;
+  --color-page: #f8fafc;
+  --color-success-tint: #e6f6ec;
+  --color-danger-tint: #fdecec;
+  --color-warning: #b45309;
+  --color-warning-tint: #fef3c7;
+  --color-info: #0369a1;
+  --color-info-tint: #e0f2fe;
 
-  /* Surfaces and lines */
-  --color-page: #f4f6fb;
-  --color-card: #ffffff;
-  --color-line: #e3e8f2;
-
-  /* Ink */
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-600: #475569;
-  --color-ink-400: #94a3b8;
-
-  /* Status */
-  --color-success-50: #e8f7ee;
-  --color-success-600: #15803d;
-  --color-danger-50: #fdecec;
-  --color-danger-600: #b91c1c;
-  --color-warning-50: #fef3c7;
-  --color-warning-600: #b45309;
-  --color-info-50: #e0f2fe;
-  --color-info-600: #0369a1;
-
-  /* Radii and shadow */
   --radius-card: 0.75rem;
-  --shadow-card:
-    0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+
+  --animate-fade: ui-fade 0.15s ease-out;
+  --animate-pop: ui-pop 0.18s ease-out;
+  --animate-drawer: ui-drawer 0.22s ease-out;
+
+  @keyframes ui-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes ui-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ui-drawer {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 html {
@@ -53,14 +60,23 @@ html {
 
 body {
   background-color: var(--color-page);
-  color: var(--color-ink-900);
+  color: #0f172a;
   font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  min-width: 0;
 }
 
-/* Keyboard focus ring used across the app */
 :focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid var(--color-brand-soft);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

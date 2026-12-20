@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Alata, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const alata = Alata({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: "400",
+  variable: "--font-alata",
+  display: "swap",
+});
+
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin"],
+  variable: "--font-red-hat-mono",
   display: "swap",
 });
 
@@ -32,7 +39,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${instrument.variable} ${alata.variable} ${redHatMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

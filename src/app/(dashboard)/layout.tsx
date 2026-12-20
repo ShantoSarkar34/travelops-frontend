@@ -12,6 +12,7 @@ const links = [
   { href: "/permissions", label: "Permissions" },
   { href: "/audit-logs", label: "Audit Logs" },
   { href: "/officer", label: "Officer Portal" },
+  { href: "/design-system", label: "Design System" },
 ];
 
 export default function DashboardLayout({
@@ -19,25 +20,25 @@ export default function DashboardLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="min-h-screen">
-      <header className="bg-shell-900 text-white">
-        <div className="flex items-center gap-3 px-4 py-3">
-          <span className="grid size-8 place-items-center rounded-lg bg-brand-600">
-            <LayoutDashboard className="size-4" aria-hidden="true" />
+      <header className="bg-shell text-white">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5">
+          <span className="grid size-8 place-items-center rounded-lg bg-brand">
+            <LayoutDashboard className="size-4.5" aria-hidden="true" />
           </span>
-          <span className="text-lg font-semibold">TravelOps</span>
-          <span className="rounded bg-shell-700 px-1.5 py-0.5 font-mono text-[10px] text-ink-400">
+          <span className="font-display text-lg tracking-tight">TravelOps</span>
+          <span className="rounded bg-shell-line px-1.5 py-0.5 font-mono text-xs text-slate-400">
             ENT
           </span>
         </div>
         <nav
           aria-label="Temporary navigation"
-          className="flex gap-1 overflow-x-auto px-3 pb-3"
+          className="scrollbar-none flex gap-1 overflow-x-auto px-3 pb-3"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm text-ink-400 hover:bg-shell-800 hover:text-white"
+              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-slate-400 hover:bg-shell-line hover:text-white"
             >
               {link.label}
             </Link>
