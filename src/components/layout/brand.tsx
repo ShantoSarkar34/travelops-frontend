@@ -1,11 +1,12 @@
-import { Plane } from "lucide-react";
+import Image from "next/image";
+import logo from "../../../public/logo.png"
 
 export function Brand({ compact = false }: { compact?: boolean }) {
     return (
         <span className="flex items-center gap-1.5">
             <span className="flex items-center gap-2.5">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand">
-                    <Plane className="size-4.5 text-white" aria-hidden="true" />
+                    <Image src={logo} alt="Logo" height={17} width={17} loading="lazy" />
                 </span>
                 {!compact && (
                     <span className="font-display text-lg leading-6 tracking-[-0.45px] text-slate-50">

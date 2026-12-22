@@ -246,9 +246,9 @@ export function orderGroupsForMobile(activeGroupId?: string): NavGroup[] {
 export type Crumb = { label: string; href?: string };
 
 function humanize(segment: string): string {
-  return decodeURIComponent(segment)
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+  const value = decodeURIComponent(segment);
+  if (/^[A-Za-z]{2,4}-[\w-]*\d[\w-]*$/.test(value)) return value.toUpperCase();
+  return value.replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 export function buildBreadcrumbs(pathname: string): Crumb[] {

@@ -13,7 +13,7 @@ export function Breadcrumb() {
     return (
         <nav aria-label="Breadcrumb" className="min-w-0">
             <ol className="flex flex-wrap items-center gap-1.25">
-                {crumbs.map((crumb, index) => {
+                {crumbs.map((crumb: any, index: any) => {
                     const last = index === crumbs.length - 1;
                     return (
                         <li key={`${crumb.label}-${index}`} className="flex items-center gap-1.25">
