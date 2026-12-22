@@ -1,16 +1,21 @@
 import { cn } from "@/lib/utils";
 
 const toneClasses = {
-    brand: "bg-brand-soft",
+    brand: "bg-brand",
+    brandSoft: "bg-brand-soft",
     success: "bg-success",
     danger: "bg-danger",
     warning: "bg-warning",
+    slate: "bg-slate-500",
+    muted: "bg-brand-muted",
 } as const;
+
+export type ProgressTone = keyof typeof toneClasses;
 
 type ProgressBarProps = {
     value: number;
     max?: number;
-    tone?: keyof typeof toneClasses;
+    tone?: ProgressTone;
     label: string;
     className?: string;
 };
@@ -30,7 +35,7 @@ export function ProgressBar({
             aria-valuemin={0}
             aria-valuemax={max}
             aria-valuenow={value}
-            className={cn("h-2 w-full overflow-hidden rounded-full bg-slate-200", className)}
+            className={cn("h-2 w-full overflow-hidden rounded-full bg-slate-100", className)}
         >
             <div
                 className={cn("h-full rounded-full transition-[width]", toneClasses[tone])}

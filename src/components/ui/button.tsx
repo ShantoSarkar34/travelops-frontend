@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "success";
 export type ButtonSize = "sm" | "md" | "lg";
 
-const variantClasses: Record<ButtonVariant, string> = {
+export const variantClasses: Record<ButtonVariant, string> = {
     primary: "border-transparent bg-brand text-white hover:bg-brand-strong",
     secondary: "border-slate-200 bg-white text-slate-900 hover:bg-slate-50",
     ghost: "border-transparent bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900",
@@ -12,7 +12,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     success: "border-transparent bg-success text-white hover:bg-green-800",
 };
 
-const sizeClasses: Record<ButtonSize, string> = {
+export const sizeClasses: Record<ButtonSize, string> = {
     sm: "h-7 gap-1.5 px-3 text-xs",
     md: "h-8 gap-1.5 px-3.5 text-[13px]",
     lg: "h-9 gap-2 px-4 text-sm",
