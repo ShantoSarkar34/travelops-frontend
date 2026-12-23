@@ -87,7 +87,7 @@ const taskByStatus: Record<
   cancelled: { title: "Close the case file", status: "completed" },
 };
 
-const visaCategories: Record<Jurisdiction, string[]> = {
+export const visaCategories: Record<Jurisdiction, string[]> = {
   "United Kingdom": [
     "Skilled Worker (Tier 2)",
     "Student Visa",

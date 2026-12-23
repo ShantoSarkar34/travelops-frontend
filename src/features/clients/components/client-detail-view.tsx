@@ -23,7 +23,7 @@ import { dotColors } from "./client-profile-panel";
 const checklistTone: Record<ChecklistStatus, { label: string; tone: PillTone }> = {
   verified: { label: "Verified", tone: "green" },
   pending: { label: "Pending", tone: "amber" },
-  correction_needed: { label: "Correction Needed", tone: "red" },
+  correction_needed: { label: "Correction Needed", tone: "amber" },
 };
 
 function InfoRow({ label, value, mono }: { label: string; value: string; mono?: boolean }) {

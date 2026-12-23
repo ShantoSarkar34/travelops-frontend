@@ -38,6 +38,7 @@ type ApplicationsState = {
   applications: Application[];
   addApplication: (input: NewApplicationInput) => Application;
   setStatus: (id: string, status: ApplicationStatus) => void;
+  verifyDocument: (id: string, itemId: string) => void;
   requestCorrection: (id: string, itemId: string, note: string) => void;
   assignOfficer: (id: string, officerId: string) => void;
   addTask: (
@@ -126,6 +127,30 @@ export const useApplicationsStore = create<ApplicationsState>((set, get) => ({
           ...app.history,
         ],
       })),
+    })),
+
+  verifyDocument: (id, itemId) =>
+    set((state) => ({
+      applications: update(state.applications, id, (app) => {
+        const item = app.checklist.find((entry) => entry.id === itemId);
+        if (!item) return app;
+        return {
+          ...app,
+          checklist: app.checklist.map((entry) =>
+            entry.id === itemId
+              ? {
+                  ...entry,
+                  status: "verified",
+                  detail: `v${entry.version} · Verified by ${ACTOR}`,
+                }
+              : entry,
+          ),
+          history: [
+            historyEvent(id, `verified ${item.name}`, "success"),
+            ...app.history,
+          ],
+        };
+      }),
     })),
 
   requestCorrection: (id, itemId, note) =>
